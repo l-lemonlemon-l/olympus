@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olympus for Mac</title>
+<meta name="description" content="An AI agent for your Mac where the permissions are Greek gods. It runs on your own computer. Pay once.">
+<meta name="claude:search" content="Product page for Olympus, an AI agent app for Mac where each permission mode is a Greek god: Athena asks, Hermes edits, Zeus never asks, Apollo only looks. Pick a god to recolour the page and see how they answer the same request, then compare three one-time prices. Dark terminal look with dotted emblems.">
+<meta property="og:title" content="Olympus for Mac">
+<meta property="og:description" content="Four gods live in your Mac. Choose how much you trust them.">
+<meta name="theme-color" content="#0a0d16">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a small loud app deserves a poster
+   IDEA the page is ruled by whichever god you choose, as the app is
+   PICTURE the god's emblem in the app's own dots, rebuilt dot by dot when you switch
+   COLOUR the app's night #0a0d16, marble white, and the chosen god's colour
+   TYPE JetBrains Mono for what the app says, Schibsted Grotesk for what we say
+   LAYOUT laptop: emblem fills the right, title low left, four gods along the bottom; phone: title, emblem, gods two by two */
+:root{color-scheme:dark;--bg:#0a0d16;--up:#111626;--line:#262e45;--ink:#f1efe8;--soft:#aab1c4;--g:#5fa8ff;--gd:#2c58c8;--mono:"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(44px,7vw,96px);line-height:.98;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,56px);line-height:1.04;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.soft{color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:26px;padding:12px max(5vw,18px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav b{font:800 18px var(--mono);margin-right:auto;text-decoration:none}
+nav a{text-decoration:none;font-weight:500;font-size:16px;padding:8px 0}
+nav a:hover{color:var(--g)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:4px;background:var(--g);color:#080b13;font:700 17px "Schibsted Grotesk",sans-serif;text-decoration:none;cursor:pointer;transition:transform .12s,background .4s}
+.btn:hover{transform:translateY(-2px);color:#080b13}
+.btn:active{transform:none}
+.btn[aria-disabled=true]{background:transparent;color:var(--soft);border:1px solid var(--line);cursor:default;transform:none}
+nav .btn{min-height:40px;padding:0 16px;font-size:16px}
+.hero{position:relative;display:grid;grid-template-rows:1fr auto;min-height:min(calc(100svh - 66px),880px);isolation:isolate;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.say{align-self:center;padding:40px max(5vw,18px);width:min(100%,700px)}
+.say p{font-size:20px;margin:22px 0 28px;max-width:30em;color:#cfd4e2}
+.acts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.gods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.gods button{all:unset;box-sizing:border-box;cursor:pointer;padding:18px max(2vw,16px) 22px;border-right:1px solid var(--line);transition:background .2s}
+.gods button:last-child{border:0}
+.gods button:hover{background:var(--up)}
+.gods button:focus-visible{outline:3px solid var(--c);outline-offset:-4px}
+.gods strong{display:block;font:800 20px var(--mono);color:var(--c)}
+.gods span{color:var(--soft);font-size:16px}
+.gods [aria-pressed=true]{background:var(--c)}
+.gods [aria-pressed=true] strong,.gods [aria-pressed=true] span{color:#080b13}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.two p{margin-top:18px;max-width:34em}
+.term{margin:0;background:#05070d;border:1px solid var(--gd);border-radius:6px;padding:22px 24px;font:400 15px/1.7 var(--mono);min-height:322px;white-space:pre-wrap;overflow-wrap:anywhere}
+.term b{color:var(--g)}.term i{font-style:normal;color:var(--soft)}.term .ok{color:#5fd7af}.term .no{color:#ff8787}
+.small{font-size:14px;color:var(--soft);margin-top:10px!important}
+.shot{border:1px solid var(--gd);border-radius:8px;width:100%;height:auto;margin-top:40px}
+.blue{background:var(--g);color:#080b13;transition:background .5s}
+.blue .soft{color:#080b13}
+.paint{display:grid;grid-template-columns:7fr 5.1fr 3fr;gap:14px;margin-top:38px}
+.paint figure{margin:0}
+.paint img{width:100%;height:clamp(200px,29vw,370px);object-fit:cover;border-radius:4px}
+.paint figcaption{font:400 14px/1.5 var(--mono);margin-top:9px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px;margin-top:40px}
+.feats code{font:700 18px var(--mono);color:var(--g);display:block;margin-bottom:6px}
+.feats p{color:var(--soft)}
+.tiers{display:grid;grid-template-columns:1fr 1fr 1.16fr;margin-top:44px;align-items:end}
+.tier{--c:#8fa0c4;display:flex;flex-direction:column;background:var(--up);border:1px solid var(--line);padding:28px 28px 30px}
+.tier h3{font:800 26px var(--mono)}
+.tier .price{font-size:68px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:14px 0 6px}
+.tier ul{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:10px}
+.tier li{padding-left:26px;position:relative}
+.tier li::before{content:"✓";position:absolute;left:0;font-weight:700;color:var(--g)}
+.tier:nth-child(2){padding-top:64px}
+.tier.top{padding-top:100px;background:var(--ink);color:#0a0d16;border-color:var(--ink)}
+.tier.top li::before{color:var(--gd)}
+.tier.top .soft{color:#474d5e}
+.tier.top .btn{background:#0a0d16;color:var(--ink)}
+.tier.top .btn[aria-disabled=true]{background:transparent;color:#474d5e;border-color:#9a9fae}
+.tier .btn{margin-top:auto}
+.scroll{overflow-x:auto;margin-top:34px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:13px 14px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:800 17px var(--mono)}
+tbody th{font-weight:500}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 60px;margin-top:38px}
+.qs p{color:var(--soft);margin-top:8px}
+footer{border-top:1px solid var(--line);padding:30px max(5vw,18px) 40px;color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+footer p{max-width:62em}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+@media(max-width:860px){.two,.feats,.qs{grid-template-columns:minmax(0,1fr)}.tiers{grid-template-columns:minmax(0,1fr);gap:14px}.tier:nth-child(n){padding-top:28px}.paint{grid-template-columns:1fr 1fr}.paint figure:first-child{grid-column:1/-1}.paint img{height:52vw}}
+@media(max-width:700px){nav{gap:16px}nav a:not(.btn){display:none}.hero{min-height:0;grid-template-rows:auto 300px auto}.say{padding:34px 18px 10px}.say p{font-size:18px;margin:16px 0 20px}.gods{grid-column:1;grid-row:3;grid-template-columns:1fr 1fr}.gods button{padding:13px 16px 15px;border-bottom:1px solid var(--line)}.gods span{font-size:15px}.term{font-size:13.5px;padding:16px}table{font-size:14px}thead th{font-size:13px}th,td{padding-right:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><b>Olympus</b><a href="#gods">The gods</a><a href="#paint">Pictures</a><a href="#questions">Questions</a><a class="btn" href="#buy">Buy, from $10</a></nav>
+
+<header class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="say">
+    <h1>Four gods live in your Mac</h1>
+    <p>Olympus is an AI agent that reads, writes and runs things for you. Each god has different powers, so you choose how far to trust it.</p>
+    <div class="acts"><a class="btn" href="#buy">Choose your Olympus</a><span class="soft">Pay once. No subscription.</span></div>
+  </div>
+  <div class="gods" id="pick" role="group" aria-label="Choose a god"></div>
+</header>
+
+<section class="band" id="gods"><div class="in two">
+  <div><h2 id="gh"></h2><p id="gp" class="soft"></p><p class="soft">Pick another god above, or here:</p><div class="acts" id="pick2" style="margin-top:14px"></div></div>
+  <div><pre class="term" id="term" aria-live="polite"></pre><p class="small">An example of how each god handles the same request.</p></div>
+</div>
+<div class="in scroll"><table><thead><tr><th>Power</th><th>Athena</th><th>Hermes</th><th>Zeus</th><th>Apollo</th></tr></thead><tbody id="powers"></tbody></table></div>
+</section>
+
+<section class="band" style="background:var(--up)"><div class="in">
+  <h2>It looks like a terminal and works like an app</h2>
+  <p class="soft" style="margin-top:16px;max-width:38em">Click a god, an AI, how much it remembers and how hard it thinks. Or never touch the mouse: everything has a command.</p>
+  <img class="shot" src="app.webp" width="2000" height="1344" alt="The Olympus app with Zeus chosen. A picture of a lit Greek temple in a thunderstorm was just made from a typed description." loading="lazy">
+</div></section>
+
+<section class="band blue" id="paint"><div class="in">
+  <h2>Say it, and they paint it</h2>
+  <p style="margin-top:16px;max-width:38em">The Olympian version makes pictures on your Mac, as many as you like, even with the wifi off. These took about 30 seconds each on an M4.</p>
+  <div class="paint">
+    <figure><img src="temple.webp" alt="A lit Greek temple under a stormy sky with lightning" loading="lazy"><figcaption>/image wide a greek temple on a mountain in a thunderstorm, lightning</figcaption></figure>
+    <figure><img src="fox.webp" alt="A watercolour style picture of a red fox in the snow" loading="lazy"><figcaption>/image a red fox in falling snow, watercolour painting</figcaption></figure>
+    <figure><img src="athena.webp" alt="A portrait of Athena in a golden helmet" loading="lazy"><figcaption>/image tall portrait of the goddess Athena in a golden helmet</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Things you can do on a mountain</h2>
+  <div class="feats">
+    <div><code>/council</code><p>Ask all four gods at once and compare what they say.</p></div>
+    <div><code>/duel</code><p>Two gods argue about anything. A third one picks the winner.</p></div>
+    <div><code>/quest</code><p>Give them a big job. They plan the steps, then do them.</p></div>
+    <div><code>/undo</code><p>Take back the last change a god made to your files.</p></div>
+    <div><code>/adventure</code><p>A story where you decide and the dice decide back.</p></div>
+    <div><code>/labyrinth</code><p>Find the way out before the Minotaur finds you.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="buy" style="background:#05070d"><div class="in">
+  <h2>Climb as high as you like</h2>
+  <p class="soft" style="margin-top:16px">One payment for each. The apps are the same gods; the higher ones come with more.</p>
+  <div class="tiers" id="tiers"></div>
+</div></section>
+
+<section class="band" id="questions"><div class="in">
+  <h2>Before you buy</h2>
+  <div class="qs">
+    <div><h3>Will it work on my Mac?</h3><p>You need an Apple chip (M1 or newer). Mortal needs macOS 13, Hero needs macOS 14, and pictures in Olympian need macOS 26. 16 GB of memory is best; with 8 GB it picks a smaller AI.</p></div>
+    <div><h3>What does it download?</h3><p>The first time, it offers to get an AI: 6.6 GB, or 3.3 GB for the smaller one. Olympian also gets its picture maker, 2.1 GB. You click once for each, and they stay on your Mac.</p></div>
+    <div><h3>Is it private?</h3><p>The AI runs on your Mac, so your chats aren't sent to an AI company. A god only goes online to open a web page, check the weather or look something up, and Athena asks you first.</p></div>
+    <div><h3>What is Ollama?</h3><p>A free app that runs AI on your computer. Hero and Olympian have it on the same disk. With Mortal you get it yourself from ollama.com, free.</p></div>
+    <div><h3>My Mac says it can't open Olympus</h3><p>The first time, go to System Settings, then Privacy &amp; Security, and click Open Anyway. You only do this once.</p></div>
+    <div><h3>Can a god break something?</h3><p>AI makes mistakes. You start with Athena, who asks before every change. Zeus never asks, so only call on him in a folder you have a copy of.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="in"><p>Olympus is its own app. It isn't made by or connected to Ollama, Hugging Face, Qwen or Apple. The picture maker is DreamShaper 8 LCM by Lykon, under the CreativeML Open RAIL-M license, which has rules on use.</p><span id="contact"></span></div></footer>
+<div class="flash" id="flash"></div>
+
+<script>
+/* ===== YOUR SHOP: paste your checkout links here (Gumroad, Lemon Squeezy, Stripe...). An empty one shows "On sale soon". ===== */
+const SHOP={
+  mortal:  {price:"$10", link:""},
+  hero:    {price:"$15", link:""},
+  olympian:{price:"$20", link:""},
+  email:""                                  // shown at the bottom, for people who need help
+};
+/* ============================================================================================================================ */
+{
+const $=id=>document.getElementById(id), ART={"athena": ["              ⢀⡾⢷⡀              ", "     ⣼⡄      ⢠⡟  ⢻⡄      ⢠⣧     ", "    ⠷⣾⣶⠂     ⢻⡄  ⢠⡟     ⠐⣶⣷⠾    ", "     ⡇        ⠻⣄⣠⠟        ⢸     ", "   ⠱⣶⣷⡞      ⢀⣀⣽⣯⣀⡀      ⢳⣾⣶⠎   ", "  ⢀ ⢸ ⢀      ⣈⣭⣿⣿⣭⣁      ⡀ ⡇ ⡀  ", "   ⠛⢿⠿⠏   ⢀⡴⡛⢙⡀⣿⣿⢀⡋⢛⢦⡀   ⠹⠿⡿⠛   ", "  ⢀ ⢸⣀⣠  ⢠⣟⢀⠎⠁ ⣿⣿ ⠈⠱⡀⣻⡄  ⣄⣀⡇ ⡀  ", "   ⠛⢾⠟⠃  ⣿⡀⡎   ⣿⣿   ⢱⢀⣿  ⠘⠻⡷⠛   ", "  ⢀⣀⡘⣄⣠⠆ ⢿⣀⢣   ⣿⣿   ⡜⣀⡿ ⠰⣄⣠⢃⣀⡀  ", "   ⠙⠻⣿⠋⢀ ⠈⢷⡀⡣⢄⡀⣿⣿⢀⡠⢜⢀⡾⠁ ⡀⠙⣿⠟⠋   ", "   ⢀⣀⣻⣶⡿   ⠙⠶⣴⣀⣿⣿⣀⣦⠶⠋   ⢿⣶⣟⣀⡀   ", "    ⠙⠛⢻⣇⣼⣆    ⠉⣿⣿⠉    ⣰⣧⣸⡟⠛⠋    ", "     ⣀⣀⣿⣿⣏     ⣿⣿     ⣹⣿⣿⣀⣀     ", "       ⠁⠈⠛⠿⣶⣤⣀⣀⣿⣿⣀⣀⣤⣶⠿⠛⠁⠈       ", "            ⠉⠉⢩⣿⣿⡍⠉⠉            "], "hermes": ["                                ", "         ⢀⣠⣴⣶⡆⢠⣶⣶⡄⢰⣶⣦⣄⡀         ", "    ⢀⣀⣤⡴⠾⣿⣿⣿⣿⣷⡌⠛⠛⢡⣾⣿⣿⣿⣿⠷⢦⣤⣀⡀    ", "  ⠐⠾⠿⠟⣉⣤⡾⠋⠿⠋⠈⠻⠇⠸⠇⠸⠟⠁⠙⠿⠙⢷⣤⣉⠻⠿⠷⠂  ", "      ⠉⠁   ⢀⣴⣶⣶⠆⠰⣶⣶⣦⡀   ⠈⠉      ", "           ⣿⣿⡋ ⠰⠆ ⢙⣿⣿           ", "           ⠉⠻⠿⣿⣶⣶⣿⠿⠟⠉           ", "             ⢰⣿⡟⢻⣿⡆             ", "             ⢀⣽⡿⢿⣯⡀             ", "            ⢸⣿⠉⠠⠄⠉⣿⡇            ", "            ⠈⠛⠿⣦⣴⠿⠛⠁            ", "              ⠈⣍⣩⠁              ", "             ⣴⠞⢋⡙⠳⣦             ", "             ⠻⣄⠸⠇⣠⠟             ", "              ⠈⠳⠞⠁              ", "                                "], "zeus": ["    ⢳⣤⣄        ⣸⣇        ⣠⣤⡞    ", "    ⠘⡿⠻⣿⣦⣀    ⢀⣿⣿⡀    ⣀⣴⣿⠟⢿⠃    ", "       ⠈⠙⢿⣷⣤⡀ ⣸⣿⣿⣇ ⢀⣤⣾⡿⠋⠁       ", "        ⣀⣴⠾⠛⠃ ⣿⣿⣿⣿ ⠘⠛⠷⣦⣀        ", "      ⠸⠿⣯⣅⡀   ⢻⣿⣿⡟   ⢀⣨⣽⠿⠇      ", "         ⠉⠛⠷⣦⡄⢸⣿⣿⡇⢠⣴⠾⠛⠉         ", "            ⣴⣷⣾⣿⣿⣷⣾⣦            ", "            ⣷⣶⣶⣶⣶⣶⣶⣾            ", "            ⡿⠿⠿⠿⠿⠿⠿⢿            ", "            ⠻⡿⢿⣿⣿⡿⢿⠟            ", "         ⣀⣤⡶⠟⠃⢸⣿⣿⡇⠘⠻⢶⣤⣀         ", "      ⢰⣶⣟⡋⠁   ⣼⣿⣿⣧   ⠈⢙⣻⣶⡆      ", "        ⠉⠻⢶⣤⡄ ⣿⣿⣿⣿ ⢠⣤⡶⠟⠉        ", "       ⢀⣠⣾⡿⠛⠁ ⢹⣿⣿⡏ ⠈⠛⢿⣷⣄⡀       ", "    ⢠⣷⣴⣿⠟⠉    ⠈⣿⣿⠁    ⠉⠻⣿⣦⣾⡄    ", "    ⡼⠛⠋        ⢹⡏        ⠙⠛⢧    "], "apollo": ["               ⣸⣇               ", "               ⣿⣿               ", "    ⠐⣄⡀   ⠘⣆  ⢸⣿⣿⡇  ⣰⠃   ⢀⣠⠂    ", "     ⠈⢿⣶⣄⡀ ⢻⣷⡀⠿⠿⠿⠿⢀⣾⡟ ⢀⣠⣶⡿⠁     ", "       ⠻⣿⣿⠖⠈⣠⣤⠶⠶⠶⠶⣤⣄⠁⠲⣿⣿⠟       ", "    ⠢⢤⣄⣀⡙⠁⣴⠟⠁ ⢀⣀⣀⡀ ⠈⠻⣦⠈⢋⣀⣠⡤⠔    ", "      ⠉⠻⠁⣾⠁ ⣠⣾⣿⣿⣿⣿⣷⣄ ⠈⣷⠈⠟⠉      ", "⣀⣀⣠⣤⣴⣶⣶⡇⢸⡇ ⢰⣿⣿⣿⣿⣿⣿⣿⣿⡆ ⢸⡇⢸⣶⣶⣦⣤⣄⣀⣀", "  ⠈⠉⠙⠛⠛⠇⠸⣇ ⠘⣿⣿⣿⣿⣿⣿⣿⣿⠃ ⣸⠇⠸⠛⠛⠋⠉⠁  ", "     ⢀⣤⣾⡄⠻⣄ ⠈⠻⢿⣿⣿⡿⠟⠁ ⣠⠟⢠⣷⣤⡀     ", "    ⠊⠉⠁ ⣴⣄⠙⠷⣄⣀    ⣀⣠⠾⠋⣠⣦ ⠈⠉⠑    ", "      ⢀⣾⣿⡿⠓⢠⣈⡉⠛⠛⠛⠛⢉⣁⡄⠚⢿⣿⣷⡀      ", "     ⣠⡿⠛⠁  ⣾⠟ ⢿⣿⣿⡿ ⠻⣷  ⠈⠛⢿⣄     ", "    ⠐⠁    ⠰⠃  ⠸⣿⣿⠇  ⠘⠆    ⠈⠂    ", "               ⣿⣿               ", "               ⠸⠇               "]};
+const GODS={
+ athena:{name:"Athena",does:"asks before any change",c:["#ff968c","#fa554b","#c41820"],g:"#ff6f66",d:"#a01a22",h:"Athena asks first",p:"The goddess of wisdom looks around freely, then stops and shows you exactly what she wants to change. You say yes or no.",
+  t:`<b>❯</b> tidy up this folder\n\n  <b>▤ Look in</b> .\n    <span class="ok">✓</span> <i>31 files</i>\n\n  <b>┃ Athena asks permission</b>  <i>changes files</i>\n  <b>┃</b> ✚ Make folder pictures\n  <b>┃</b>\n  <b>┃ y</b>  yes, this once\n  <b>┃ s</b>  allow make_folder until I quit\n  <b>┃ a</b>  always allow make_folder\n  <b>┃ n</b>  no`},
+ hermes:{name:"Hermes",does:"edits here, asks for the rest",c:["#b4ffd7","#2dcd7d","#0e804e"],g:"#43d792",d:"#14774c",h:"Hermes gets going",p:"The messenger is free to make and edit files in the folder you gave him. Commands, deleting and anything outside it still need your yes.",
+  t:`<b>❯</b> tidy up this folder\n\n  <b>▤ Look in</b> .\n    <span class="ok">✓</span> <i>31 files</i>\n  <b>✚ Make folder</b> pictures\n    <span class="ok">✓</span> <i>made pictures</i>\n  <b>✚ Make folder</b> homework\n    <span class="ok">✓</span> <i>made homework</i>\n\n  <b>┃ Hermes asks permission</b>  <i>runs a command</i>\n  <b>┃</b> ❯ Run mv *.png pictures/`},
+ zeus:{name:"Zeus",does:"never asks",c:["#e1f2ff","#5fa8ff","#2c58c8"],g:"#5fa8ff",d:"#2c58c8",h:"Zeus just does it",p:"The king of the gods never asks. He is the fastest and the most dangerous, so point him at a folder you have a copy of.",
+  t:`<b>❯</b> tidy up this folder\n\n  <b>▤ Look in</b> .\n    <span class="ok">✓</span> <i>31 files</i>\n  <b>✚ Make folder</b> pictures\n    <span class="ok">✓</span> <i>made pictures</i>\n  <b>❯ Run</b> mv *.png pictures/\n    <span class="ok">✓</span> <i>done</i>\n\n  Done. Your 18 pictures are in pictures,\n  and the rest was already in order.`},
+ apollo:{name:"Apollo",does:"looks, never changes",c:["#fff2af","#f7b837","#be7014"],g:"#f7b837",d:"#a5640f",h:"Apollo only looks",p:"The far-seer can read and explain everything in the folder and change none of it. Good for questions, and for things you can't afford to lose.",
+  t:`<b>❯</b> tidy up this folder\n\n  <b>▤ Look in</b> .\n    <span class="ok">✓</span> <i>31 files</i>\n  <b>✚ Make folder</b> pictures\n    <span class="no">✗ not allowed:</span> <i>readonly mode</i>\n\n  I can't move things, but here is a plan:\n  put the 18 pictures in one folder and the\n  4 homework files in another. Hermes can\n  do that for you.`}};
+const POW=[["Edit files in the folder","Asks","Goes ahead","Goes ahead","Never"],["Run commands","Asks","Asks","Goes ahead","Never"],["Use the web","Asks","Goes ahead","Goes ahead","Never"],["Delete","Asks","Asks","Goes ahead","Never"],["Leave the folder","Asks","Asks","Goes ahead","Asks, to read"]];
+$("powers").innerHTML=POW.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+
+const T=[["mortal","Mortal","Just Olympus. Bring your own Ollama.",["The Olympus app and all four gods","Every command and game","Works with the Ollama you have"]],
+ ["hero","Hero","Olympus with Ollama on the same disk.",["Everything in Mortal","Ollama included","One click gets an AI that fits your Mac"]],
+ ["olympian","Olympian","Everything, and the gods can paint.",["Everything in Hero","Pictures from a description","Made on your Mac, with no limit","Works offline once it's set up"]]];
+$("tiers").innerHTML=T.map(([k,n,w,l],i)=>{const s=SHOP[k],ok=/^https:\/\//.test(s.link);return`<div class="tier${i===2?" top":""}"><h3>${n}</h3><div class="price">${s.price}</div><p class="soft">${w}</p><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>${ok?`<a class="btn" href="${encodeURI(s.link)}">Get ${n}</a>`:`<span class="btn" aria-disabled="true">On sale soon</span>`}</div>`}).join("");
+if(SHOP.email){const a=document.createElement("a");a.href="mailto:"+SHOP.email;a.textContent=SHOP.email;$("contact").append("Help: ",a)}
+
+/* the emblems: every braille character is eight dots */
+const BITS=[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[0,3],[1,3]];
+function points(lines){const p=[];lines.forEach((l,y)=>[...l].forEach((ch,x)=>{const b=ch.codePointAt(0)-0x2800;if(b>0&&b<256)BITS.forEach(([i,j],k)=>{if(b>>k&1)p.push([x*2+i,y*4+j])})}));
+  const xs=p.map(a=>a[0]),ys=p.map(a=>a[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),s=Math.max(x1-x0,y1-y0);
+  return p.map(([x,y])=>({x:(x-(x0+x1)/2)/s,y:(y-(y0+y1)/2)/s,step:1/s}))}
+const SHAPE=Object.fromEntries(Object.entries(ART).map(([k,v])=>[k,points(v)]));
+const still=matchMedia("(prefers-reduced-motion:reduce)"),cv=$("sky"),cx=cv.getContext("2d");
+let W=0,H=0,D=1,god="zeus",dots=[],stars=[],bolt=null,mouse=null,run=0,seen=true;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+function place(){const phone=W<701,cxx=phone?W/2:W*.73,foot=$("pick").offsetHeight,top=phone?document.querySelector(".say").offsetHeight:0,h=H-foot-top,size=Math.min(h*(phone?.9:.84),W*(phone?.8:.46));return{x:cxx,y:top+h/2,size}}
+function aim(jump){const S=SHAPE[god],o=place(),c=GODS[god].c.map(hex),n=Math.max(...Object.values(SHAPE).map(a=>a.length));
+  while(dots.length<n)dots.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,c:[255,255,255]});
+  const order=S.map((_,i)=>i).sort(()=>Math.random()-.5);
+  dots.forEach((d,i)=>{const p=S[order[i%S.length]],t=p.y+.5;d.tx=o.x+p.x*o.size;d.ty=o.y+p.y*o.size;d.r=Math.max(.9,p.step*o.size*.4);d.to=t<.5?mix(c[0],c[1],t*2):mix(c[1],c[2],t*2-1);
+    if(jump){d.x=d.tx;d.y=d.ty;d.vx=d.vy=0;d.c=d.to}else{const a=Math.random()*6.283,v=6+Math.random()*16;d.vx+=Math.cos(a)*v;d.vy+=Math.sin(a)*v}})}
+function strike(){const o=place(),p=[[o.x+(Math.random()-.5)*W*.2,0]];while(p[p.length-1][1]<o.y){const[l,t]=p[p.length-1];p.push([l+(o.x-l)*.18+(Math.random()-.5)*70,t+18+Math.random()*34])}bolt={p,life:1}}
+function frame(){run=0;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
+  cx.fillStyle="#5c6785";stars.forEach(s=>cx.fillRect(s[0]*W,s[1]*H,s[2],s[2]));
+  let moving=false;
+  for(const d of dots){if(!still.matches){d.vx=(d.vx+(d.tx-d.x)*.045)*.83;d.vy=(d.vy+(d.ty-d.y)*.045)*.83;
+      if(mouse){const a=d.x-mouse[0],b=d.y-mouse[1],q=a*a+b*b;if(q<8100){const f=(1-Math.sqrt(q)/90)*3.4,l=Math.sqrt(q)||1;d.vx+=a/l*f;d.vy+=b/l*f}}
+      d.x+=d.vx;d.y+=d.vy;d.c=mix(d.c,d.to,.09);if(Math.abs(d.vx)+Math.abs(d.vy)>.03||Math.abs(d.c[0]-d.to[0])>1)moving=true}
+    cx.fillStyle=`rgb(${d.c.map(Math.round)})`;cx.beginPath();cx.arc(d.x,d.y,d.r,0,6.284);cx.fill()}
+  if(bolt){cx.globalAlpha=bolt.life;cx.strokeStyle=GODS[god].c[0];cx.lineWidth=1+bolt.life*4;cx.lineJoin="bevel";cx.beginPath();bolt.p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();cx.globalAlpha=1;bolt.life-=.045;if(bolt.life<=0)bolt=null;moving=true}
+  if(moving)go()}
+function go(){if(!run&&seen)run=requestAnimationFrame(frame)}
+function size(){const r=cv.getBoundingClientRect();if(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1)return;W=r.width;H=r.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;if(!stars.length)for(let i=0,s=7;i<130;i++){const n=()=>(s=s*16807%2147483647)/2147483647;stars.push([n(),n(),n()>.85?2:1])}aim(true);go()}
+function choose(k,quiet){god=k;const g=GODS[k],r=document.documentElement.style;r.setProperty("--g",g.g);r.setProperty("--gd",g.d);$("gh").textContent=g.h;$("gp").textContent=g.p;$("term").innerHTML=g.t;
+  document.querySelectorAll("[data-god]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.god===k));if(quiet)return;aim(still.matches);
+  if(k==="zeus"&&!still.matches){strike();$("flash").animate([{opacity:.22},{opacity:0}],{duration:260})}go()}
+$("pick").innerHTML=Object.entries(GODS).map(([k,g])=>`<button data-god="${k}" style="--c:${g.g}"><strong>${g.name}</strong><span>${g.does}</span></button>`).join("");
+$("pick2").innerHTML=Object.entries(GODS).map(([k,g])=>`<button class="btn" data-god="${k}" style="background:${g.g};min-height:44px;padding:0 16px">${g.name}</button>`).join("");
+document.querySelectorAll("[data-god]").forEach(b=>b.onclick=()=>choose(b.dataset.god));
+const hero=document.querySelector(".hero");
+hero.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=cv.getBoundingClientRect();mouse=[e.clientX-r.left,e.clientY-r.top];go()});
+hero.addEventListener("pointerleave",()=>{mouse=null;go()});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()}).observe(hero);
+choose("zeus",true);size();new ResizeObserver(size).observe(hero);document.fonts?.ready.then(()=>{aim(true);go()});
+}
+</script>
+</body>
+</html>
