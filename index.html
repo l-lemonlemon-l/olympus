@@ -70,14 +70,14 @@ nav .btn{min-height:40px;padding:0 16px;font-size:16px}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px;margin-top:40px}
 .feats code{font:700 18px var(--mono);color:var(--g);display:block;margin-bottom:6px}
 .feats p{color:var(--soft)}
-.tiers{display:grid;grid-template-columns:1fr 1fr 1.16fr;margin-top:44px;align-items:end}
-.tier{--c:#8fa0c4;display:flex;flex-direction:column;background:var(--up);border:1px solid var(--line);padding:28px 28px 30px}
+.tiers{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.16fr;margin-top:44px;align-items:end}
+.tier{--c:#8fa0c4;display:flex;flex-direction:column;background:var(--up);border:1px solid var(--line);padding:28px 22px 30px}
 .tier h3{font:800 26px var(--mono)}
-.tier .price{font-size:68px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:14px 0 6px}
+.tier .price{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:14px 0 6px}
 .tier ul{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:10px}
 .tier li{padding-left:26px;position:relative}
 .tier li::before{content:"✓";position:absolute;left:0;font-weight:700;color:var(--g)}
-.tier:nth-child(2){padding-top:64px}
+.tier:nth-child(2){padding-top:46px}.tier:nth-child(3){padding-top:64px}.tier:nth-child(4){padding-top:82px}
 .tier.top{padding-top:100px;background:var(--ink);color:#0a0d16;border-color:var(--ink)}
 .tier.top li::before{color:var(--gd)}
 .tier.top .soft{color:#474d5e}
@@ -112,6 +112,7 @@ dialog::backdrop{background:rgb(5 7 13/.82)}
 #paybox .key{display:block;font:700 17px var(--mono);padding:14px;background:#eceef3;border-radius:4px;text-align:center;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 #paynote{margin-top:14px;font-size:16px;overflow-wrap:anywhere}
 .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+@media(max-width:1180px) and (min-width:861px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}.tier:nth-child(n){padding-top:28px}}
 @media(max-width:860px){.two,.feats,.qs{grid-template-columns:minmax(0,1fr)}.tiers{grid-template-columns:minmax(0,1fr);gap:14px}.tier:nth-child(n){padding-top:28px}.paint{grid-template-columns:1fr 1fr}.paint figure:first-child{grid-column:1/-1}.paint img{height:52vw}}
 @media(max-width:700px){nav{gap:16px}nav a:not(.btn){display:none}.hero{min-height:0;grid-template-rows:auto 300px auto}.say{padding:34px 18px 10px}.say p{font-size:18px;margin:16px 0 20px}.gods{grid-column:1;grid-row:3;grid-template-columns:1fr 1fr}.gods button{padding:13px 16px 15px;border-bottom:1px solid var(--line)}.gods span{font-size:15px}.term{font-size:13.5px;padding:16px}table{font-size:14px}thead th{font-size:13px}th,td{padding-right:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -176,11 +177,13 @@ dialog::backdrop{background:rgb(5 7 13/.82)}
   <h2>Before you buy</h2>
   <div class="qs">
     <div><h3>Will it work on my computer?</h3><p>On a Mac, Windows 10 or 11, or Linux: you get every download, so pick yours. On a Mac it works with an Apple chip (M1 or newer) or an Intel chip. Mortal needs macOS 13 and Hero needs macOS 14. Pictures in Olympian need macOS 26 on an Apple chip. On Intel Macs, Windows and Linux, pictures on the computer take several minutes, and online pictures are quick everywhere. On Windows and Linux the AI is fast with a graphics card from Nvidia or AMD. 16 GB of memory is best; with 8 GB it picks a smaller AI.</p></div>
-    <div><h3>What does it download?</h3><p>The first time, it offers to get an AI: 6.6 GB, or 3.3 GB for the smaller one. Olympian also gets its picture maker, 2.1 GB. You click once for each, and they stay on your computer.</p></div>
+    <div><h3>What does it download?</h3><p>The first time, it offers to get an AI: 6.6 GB, or 3.3 GB for the smaller one. Olympian, Titan and Primordial also get the picture maker, 2.1 GB. Primordial on Windows gets its video maker the first time, 119 MB. You click once for each, and they stay on your computer.</p></div>
+    <div><h3>How do voices and podcasts work?</h3><p>With Titan, type /podcast and a topic: two gods write a show and talk it through, each in their own voice, and you get an audio file. /voice reads any text aloud. It uses your computer's own voices, so nothing goes online. On Linux, install espeak-ng first.</p></div>
+    <div><h3>What kind of videos?</h3><p>With Primordial, type /video and a topic. The gods plan the scenes, paint a picture for each, record a voice, add slow movement and give you an .mp4 for YouTube or phones. They are narrated picture stories, not filmed footage. On Linux, install ffmpeg first.</p></div>
     <div><h3>Is it private?</h3><p>The AI runs on your computer, so your chats aren't sent to an AI company. A god only goes online to open a web page, check the weather or look something up, and Athena asks you first.</p></div>
     <div><h3>One computer, one copy</h3><p>Each copy comes with a key for one computer. Olympus checks it online the first time it opens, then works offline. Another computer needs its own copy.</p></div>
     <div><h3>What about updates?</h3><p>Each new version costs $5 for your key, and type /update in Olympus to put it in. If you don't, the version you have keeps working.</p></div>
-    <div><h3>What is Ollama?</h3><p>A free app that runs AI on your computer. On a Mac, Hero and Olympian have it on the same disk. On Windows and Linux, and with Mortal, you get it yourself from ollama.com, free, and Olympus shows you how.</p></div>
+    <div><h3>What is Ollama?</h3><p>A free app that runs AI on your computer. On a Mac, every version but Mortal has it on the same disk. On Windows and Linux, and with Mortal, you get it yourself from ollama.com, free, and Olympus shows you how.</p></div>
     <div><h3>My computer says it can't open Olympus</h3><p>On a Mac, the first time, go to System Settings, then Privacy &amp; Security, and click Open Anyway. On Windows, if a blue box says Windows protected your PC, click More info, then Run anyway. You only do this once.</p></div>
     <div><h3>Can a god break something?</h3><p>AI makes mistakes. You start with Athena, who asks before every change. Zeus never asks, so only call on him in a folder you have a copy of.</p></div>
   </div>
@@ -192,7 +195,7 @@ dialog::backdrop{background:rgb(5 7 13/.82)}
 
 <script>
 /* The shop's settings are in olympus-shop/wrangler.jsonc. Where that server isn't running, the buttons say "On sale soon". */
-const SHOP={open:false,prices:{mortal:"10.00",hero:"15.00",olympian:"20.00",update:"5.00"}};
+const SHOP={open:false,prices:{mortal:"10.00",hero:"15.00",olympian:"20.00",titan:"25.00",primordial:"30.00",update:"5.00"}};
 {
 const $=id=>document.getElementById(id), ART={"athena": ["              ⢀⡾⢷⡀              ", "     ⣼⡄      ⢠⡟  ⢻⡄      ⢠⣧     ", "    ⠷⣾⣶⠂     ⢻⡄  ⢠⡟     ⠐⣶⣷⠾    ", "     ⡇        ⠻⣄⣠⠟        ⢸     ", "   ⠱⣶⣷⡞      ⢀⣀⣽⣯⣀⡀      ⢳⣾⣶⠎   ", "  ⢀ ⢸ ⢀      ⣈⣭⣿⣿⣭⣁      ⡀ ⡇ ⡀  ", "   ⠛⢿⠿⠏   ⢀⡴⡛⢙⡀⣿⣿⢀⡋⢛⢦⡀   ⠹⠿⡿⠛   ", "  ⢀ ⢸⣀⣠  ⢠⣟⢀⠎⠁ ⣿⣿ ⠈⠱⡀⣻⡄  ⣄⣀⡇ ⡀  ", "   ⠛⢾⠟⠃  ⣿⡀⡎   ⣿⣿   ⢱⢀⣿  ⠘⠻⡷⠛   ", "  ⢀⣀⡘⣄⣠⠆ ⢿⣀⢣   ⣿⣿   ⡜⣀⡿ ⠰⣄⣠⢃⣀⡀  ", "   ⠙⠻⣿⠋⢀ ⠈⢷⡀⡣⢄⡀⣿⣿⢀⡠⢜⢀⡾⠁ ⡀⠙⣿⠟⠋   ", "   ⢀⣀⣻⣶⡿   ⠙⠶⣴⣀⣿⣿⣀⣦⠶⠋   ⢿⣶⣟⣀⡀   ", "    ⠙⠛⢻⣇⣼⣆    ⠉⣿⣿⠉    ⣰⣧⣸⡟⠛⠋    ", "     ⣀⣀⣿⣿⣏     ⣿⣿     ⣹⣿⣿⣀⣀     ", "       ⠁⠈⠛⠿⣶⣤⣀⣀⣿⣿⣀⣀⣤⣶⠿⠛⠁⠈       ", "            ⠉⠉⢩⣿⣿⡍⠉⠉            "], "hermes": ["                                ", "         ⢀⣠⣴⣶⡆⢠⣶⣶⡄⢰⣶⣦⣄⡀         ", "    ⢀⣀⣤⡴⠾⣿⣿⣿⣿⣷⡌⠛⠛⢡⣾⣿⣿⣿⣿⠷⢦⣤⣀⡀    ", "  ⠐⠾⠿⠟⣉⣤⡾⠋⠿⠋⠈⠻⠇⠸⠇⠸⠟⠁⠙⠿⠙⢷⣤⣉⠻⠿⠷⠂  ", "      ⠉⠁   ⢀⣴⣶⣶⠆⠰⣶⣶⣦⡀   ⠈⠉      ", "           ⣿⣿⡋ ⠰⠆ ⢙⣿⣿           ", "           ⠉⠻⠿⣿⣶⣶⣿⠿⠟⠉           ", "             ⢰⣿⡟⢻⣿⡆             ", "             ⢀⣽⡿⢿⣯⡀             ", "            ⢸⣿⠉⠠⠄⠉⣿⡇            ", "            ⠈⠛⠿⣦⣴⠿⠛⠁            ", "              ⠈⣍⣩⠁              ", "             ⣴⠞⢋⡙⠳⣦             ", "             ⠻⣄⠸⠇⣠⠟             ", "              ⠈⠳⠞⠁              ", "                                "], "zeus": ["    ⢳⣤⣄        ⣸⣇        ⣠⣤⡞    ", "    ⠘⡿⠻⣿⣦⣀    ⢀⣿⣿⡀    ⣀⣴⣿⠟⢿⠃    ", "       ⠈⠙⢿⣷⣤⡀ ⣸⣿⣿⣇ ⢀⣤⣾⡿⠋⠁       ", "        ⣀⣴⠾⠛⠃ ⣿⣿⣿⣿ ⠘⠛⠷⣦⣀        ", "      ⠸⠿⣯⣅⡀   ⢻⣿⣿⡟   ⢀⣨⣽⠿⠇      ", "         ⠉⠛⠷⣦⡄⢸⣿⣿⡇⢠⣴⠾⠛⠉         ", "            ⣴⣷⣾⣿⣿⣷⣾⣦            ", "            ⣷⣶⣶⣶⣶⣶⣶⣾            ", "            ⡿⠿⠿⠿⠿⠿⠿⢿            ", "            ⠻⡿⢿⣿⣿⡿⢿⠟            ", "         ⣀⣤⡶⠟⠃⢸⣿⣿⡇⠘⠻⢶⣤⣀         ", "      ⢰⣶⣟⡋⠁   ⣼⣿⣿⣧   ⠈⢙⣻⣶⡆      ", "        ⠉⠻⢶⣤⡄ ⣿⣿⣿⣿ ⢠⣤⡶⠟⠉        ", "       ⢀⣠⣾⡿⠛⠁ ⢹⣿⣿⡏ ⠈⠛⢿⣷⣄⡀       ", "    ⢠⣷⣴⣿⠟⠉    ⠈⣿⣿⠁    ⠉⠻⣿⣦⣾⡄    ", "    ⡼⠛⠋        ⢹⡏        ⠙⠛⢧    "], "apollo": ["               ⣸⣇               ", "               ⣿⣿               ", "    ⠐⣄⡀   ⠘⣆  ⢸⣿⣿⡇  ⣰⠃   ⢀⣠⠂    ", "     ⠈⢿⣶⣄⡀ ⢻⣷⡀⠿⠿⠿⠿⢀⣾⡟ ⢀⣠⣶⡿⠁     ", "       ⠻⣿⣿⠖⠈⣠⣤⠶⠶⠶⠶⣤⣄⠁⠲⣿⣿⠟       ", "    ⠢⢤⣄⣀⡙⠁⣴⠟⠁ ⢀⣀⣀⡀ ⠈⠻⣦⠈⢋⣀⣠⡤⠔    ", "      ⠉⠻⠁⣾⠁ ⣠⣾⣿⣿⣿⣿⣷⣄ ⠈⣷⠈⠟⠉      ", "⣀⣀⣠⣤⣴⣶⣶⡇⢸⡇ ⢰⣿⣿⣿⣿⣿⣿⣿⣿⡆ ⢸⡇⢸⣶⣶⣦⣤⣄⣀⣀", "  ⠈⠉⠙⠛⠛⠇⠸⣇ ⠘⣿⣿⣿⣿⣿⣿⣿⣿⠃ ⣸⠇⠸⠛⠛⠋⠉⠁  ", "     ⢀⣤⣾⡄⠻⣄ ⠈⠻⢿⣿⣿⡿⠟⠁ ⣠⠟⢠⣷⣤⡀     ", "    ⠊⠉⠁ ⣴⣄⠙⠷⣄⣀    ⣀⣠⠾⠋⣠⣦ ⠈⠉⠑    ", "      ⢀⣾⣿⡿⠓⢠⣈⡉⠛⠛⠛⠛⢉⣁⡄⠚⢿⣿⣷⡀      ", "     ⣠⡿⠛⠁  ⣾⠟ ⢿⣿⣿⡿ ⠻⣷  ⠈⠛⢿⣄     ", "    ⠐⠁    ⠰⠃  ⠸⣿⣿⠇  ⠘⠆    ⠈⠂    ", "               ⣿⣿               ", "               ⠸⠇               "]};
 const GODS={
@@ -209,9 +212,11 @@ $("powers").innerHTML=POW.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).m
 
 const T=[["mortal","Mortal","Just Olympus. Bring your own Ollama.",["The Olympus app and all four gods","Every command and game","Works with the Ollama you have"]],
  ["hero","Hero","Olympus with Ollama on the same disk.",["Everything in Mortal","Ollama included on the Mac disk","One click gets an AI that fits your computer"]],
- ["olympian","Olympian","Everything, and the gods can paint.",["Everything in Hero","Pictures from a description","Made on your computer, with no limit","Works offline once it's set up"]]];
+ ["olympian","Olympian","The gods can paint.",["Everything in Hero","Pictures from a description","Made on your computer, with no limit","Works offline once it's set up"]],
+ ["titan","Titan","The gods can talk.",["Everything in Olympian","Voice-overs from any text","Podcasts where two gods talk","Your computer's own voices, offline"]],
+ ["primordial","Primordial","Everything, and the gods make videos.",["Everything in Titan","Videos from a topic: pictures, voice and movement","Ready for YouTube or phones","Made on your computer"]]];
 const usd=k=>"$"+SHOP.prices[k].replace(/\.00$/,"");
-function tiers(){$("tiers").innerHTML=T.map(([k,n,w,l],i)=>`<div class="tier${i===2?" top":""}"><h3>${n}</h3><div class="price">${usd(k)}</div><p class="soft">${w}</p><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>${SHOP.open?`<button class="btn" data-buy="${k}">Buy ${n}</button>`:`<span class="btn" aria-disabled="true">On sale soon</span>`}</div>`).join("");
+function tiers(){$("tiers").innerHTML=T.map(([k,n,w,l],i)=>`<div class="tier${i===T.length-1?" top":""}"><h3>${n}</h3><div class="price">${usd(k)}</div><p class="soft">${w}</p><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>${SHOP.open?`<button class="btn" data-buy="${k}">Buy ${n}</button>`:`<span class="btn" aria-disabled="true">On sale soon</span>`}</div>`).join("");
   document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy))}
 tiers();
 
