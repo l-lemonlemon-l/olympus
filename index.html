@@ -190,7 +190,7 @@ dialog::backdrop{background:rgb(5 7 13/.82)}
 </div></section>
 
 <footer><div class="in"><p>Olympus is its own app. It isn't made by or connected to Ollama, Hugging Face, Qwen or Apple. The picture maker is DreamShaper 8 LCM by Lykon, under the CreativeML Open RAIL-M license, which has rules on use.</p><span id="contact"></span></div></footer>
-<dialog id="pay" aria-labelledby="payname"><div class="payhead"><h3 id="payname"></h3><b id="payprice"></b><button id="payx" aria-label="Close">✕</button></div><div id="paybox"></div><form id="again" hidden><label for="orderno" id="formlabel">Order number</label><input id="orderno" autocomplete="off" spellcheck="false" maxlength="40" required><button class="btn" id="formgo">Find my download</button></form><p id="paynote" role="status"></p></dialog>
+<dialog id="pay" aria-labelledby="payname"><div class="payhead"><h3 id="payname"></h3><b id="payprice"></b><button id="payx" aria-label="Close">✕</button></div><div id="paybox"></div><form id="again" hidden><label for="orderno" id="formlabel">Order number</label><input id="orderno" autocomplete="off" spellcheck="false" maxlength="120" required><button class="btn" id="formgo">Find my download</button></form><p id="paynote" role="status"></p></dialog>
 <div class="flash" id="flash"></div>
 
 <script>
@@ -220,11 +220,10 @@ function tiers(){$("tiers").innerHTML=T.map(([k,n,w,l],i)=>`<div class="tier${i=
   document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy))}
 tiers();
 
-/* paying: PayPal's own buttons, in a window on this page. Card numbers go to PayPal, never to this site. The shop's server sets the price and checks the payment */
-let sdk=null,shown=0,mode="order";
+/* paying: on Stripe's own page. Card numbers go to Stripe, never to this site. The shop's server sets the price and checks the payment */
+let shown=0,mode="order";
 const pay=$("pay"),note=t=>{$("paynote").textContent=t};
 async function ask(what,data){const r=await fetch("api/"+what,data?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)}:{});return r.json()}
-function paypalReady(){return sdk=sdk||new Promise((ok,no)=>{if(window.paypal)return ok(window.paypal);const e=document.createElement("script");e.src="https://www.paypal.com/sdk/js?currency=USD&intent=capture&components=buttons&client-id="+encodeURIComponent(SHOP.paypal);e.onload=()=>window.paypal?ok(window.paypal):no();e.onerror=no;document.head.append(e)}).catch(e=>{sdk=null;throw e})}
 function open(title,price){$("payname").textContent=title;$("payprice").textContent=price;$("paybox").textContent="";$("again").hidden=true;pay.showModal();return++shown}
 const remember=id=>{try{localStorage.setItem("olympus-order",id)}catch(e){}},last=()=>{try{return localStorage.getItem("olympus-order")||""}catch(e){return""}};
 function thanks(d){remember(d.order);$("payname").textContent="Olympus "+d.name;$("payprice").textContent="";$("again").hidden=true;const box=$("paybox");box.textContent="";
@@ -233,30 +232,29 @@ function thanks(d){remember(d.order);$("payname").textContent="Olympus "+d.name;
   const k=add("code",d.key,"key"),cp=add("button","Copy the key","btn");cp.onclick=()=>navigator.clipboard.writeText(d.key).then(()=>{cp.textContent="Copied"},()=>{})
   if(d.kind!=="update")for(const[c,t]of[["apple","Mac with an Apple chip (M1 or newer)"],["intel","Mac with an Intel chip"],["windows","Windows 10 or 11"],["linux","Linux"]]){const a=add("a",t,"btn");a.href=d.links[c]}
   note((d.kind==="update"?"":"Not sure which Mac? Click the Apple menu, then About This Mac. ")+"Keep your key and order number ("+d.order+") somewhere safe.")}
-async function paypal(title,price,start,me){note("Opening PayPal…");let id="";
-  try{const pp=await paypalReady();if(me!==shown)return;
-    await pp.Buttons({style:{shape:"rect",color:"gold",label:"pay"},
-      createOrder:async()=>{const d=await start();if(!d.id)throw Error(d.error);return id=d.id},
-      onApprove:async(x,a)=>{id=x.orderID;remember(id);if(me===shown)note("Checking your payment…");const d=await ask("finish",{order:id});if(me!==shown)return;
-        if(d.links)return thanks(d);
-        if(d.declined){note(d.error);return a.restart()}
-        $("paybox").textContent="";note(d.error+" Your order number: "+id)},
-      onCancel:()=>{if(me===shown)note("Nothing was paid.")},
-      onError:()=>{if(me===shown)note(id?"Something went wrong. Before you pay again, close this and try \"Already bought it?\" with order number "+id:"PayPal couldn't start. Nothing was paid.")}}).render("#paybox");
-    if(me===shown)note((SHOP.test?"This is a test shop: no real money. ":"")+"You pay once, and it's yours right after.")
-  }catch(e){if(me===shown)note("PayPal didn't load. An ad blocker may be stopping it.")}}
-function buy(k){const n=T.find(t=>t[0]===k)[1],me=open("Olympus "+n,usd(k));paypal("Olympus "+n,usd(k),()=>ask("order",{edition:k}),me)}
+// off to Stripe's page. It comes back here with ?paid=<order number>
+async function checkout(start,me){note("Opening the payment page…");
+  try{const d=await start();if(me!==shown)return;if(!d.url)return note(d.error||"The payment page couldn't open. Nothing was paid.");remember(d.id);location.href=d.url}
+  catch(e){if(me===shown)note("The shop didn't answer. Nothing was paid. Try again in a minute.")}}
+async function back(){const q=new URLSearchParams(location.search),id=q.get("paid");if(!id&&!q.has("unpaid"))return;
+  history.replaceState(null,"",location.pathname+location.hash);
+  if(!id){open("Nothing was paid","");note("You can choose a version and try again whenever you like.");return}
+  const me=open("Thank you","");note("Checking your payment…");
+  for(let i=0;i<5;i++){try{const d=await ask("finish",{order:id});if(me!==shown)return;if(d.links)return thanks(d);
+      if(!d.pending||i===4)return note(d.error+" Your order number: "+id)}catch(e){if(i===4&&me===shown)return note("The shop didn't answer. Your payment is safe: try \"Already bought it?\" with order number "+id+" in a minute.")}
+    await new Promise(r=>setTimeout(r,3000))}}
+function buy(k){const n=T.find(t=>t[0]===k)[1],me=open("Olympus "+n,usd(k));checkout(()=>ask("order",{edition:k}),me)}
 function form(title,label,value,hint,how){open(title,"");mode=how;$("again").hidden=false;$("formlabel").textContent=label;$("orderno").value=value;$("orderno").placeholder=how==="key"?"OLY-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX":"";$("formgo").textContent=how==="key"?"Pay "+usd("update")+" for the update":"Find my key and download";note(hint);$("orderno").focus()}
-$("bought").onclick=()=>form("Already bought it?","Order number",last(),"Your order number was shown after you paid. It's also in PayPal, under your payments.","order");
+$("bought").onclick=()=>form("Already bought it?","Order number",last(),"Your order number starts with cs_ and was shown after you paid. This browser remembers the last one.","order");
 $("updatebtn").onclick=()=>form("Update Olympus","Your key","","Each update is "+usd("update")+" for each key. The version you have keeps working if you don't.","key");
 $("again").onsubmit=async e=>{e.preventDefault();const me=shown,v=$("orderno").value;note("Checking…");
   try{if(mode==="order"){const d=await ask("finish",{order:v});if(me===shown)d.links?thanks(d):note(d.error);return}
-    const d=await ask("update",{key:v});if(me!==shown)return;if(!d.id)return note(d.error);
-    $("again").hidden=true;$("payname").textContent="Olympus update";$("payprice").textContent=usd("update");paypal("Olympus update",usd("update"),async()=>d,me)
+    const d=await ask("update",{key:v});if(me!==shown)return;if(!d.url)return note(d.error);
+    $("again").hidden=true;$("payname").textContent="Olympus update";$("payprice").textContent=usd("update");checkout(async()=>d,me)
   }catch(x){if(me===shown)note("The shop didn't answer. Try again in a minute.")}};
 $("payx").onclick=()=>pay.close();pay.addEventListener("close",()=>{shown++;$("paybox").textContent=""});
 ask("shop").then(d=>{if(!d.open)return;Object.assign(SHOP,d);tiers();$("boughtrow").hidden=false;$("updatebtn").textContent="Got an update? "+usd("update")+" with your key";
-  if(location.hash==="#update")$("updatebtn").click();if(d.email){const a=document.createElement("a");a.href="mailto:"+d.email;a.textContent=d.email;$("contact").append("Help: ",a)}}).catch(()=>{});
+  if(location.hash==="#update"&&!location.search)$("updatebtn").click();back();if(d.email){const a=document.createElement("a");a.href="mailto:"+d.email;a.textContent=d.email;$("contact").append("Help: ",a)}}).catch(()=>{});
 
 /* the emblems: every braille character is eight dots */
 const BITS=[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[0,3],[1,3]];
